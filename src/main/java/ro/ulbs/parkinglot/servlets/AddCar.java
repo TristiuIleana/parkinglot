@@ -1,4 +1,7 @@
 package ro.ulbs.parkinglot.servlets;
+
+import jakarta.servlet.annotation.HttpConstraint;
+import jakarta.servlet.annotation.ServletSecurity;
 import ro.ulbs.parkinglot.ejb.CarsBean;
 import ro.ulbs.parkinglot.common.UserDto;
 import ro.ulbs.parkinglot.ejb.UserBean;
@@ -11,10 +14,12 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
+@ServletSecurity(value = @HttpConstraint(rolesAllowed = {"WRITE_CARS"}))
 @WebServlet(name = "AddCar", value = "/AddCar")
 public class AddCar extends HttpServlet {
     @Inject
     UserBean usersBean;
+
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<UserDto> users = usersBean.findAllUsers();
